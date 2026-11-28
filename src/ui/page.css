@@ -1,0 +1,170 @@
+/* Achromatic ledger (taste-skill seed 371421559): the chrome is ink and grey on a blue-grey ground; the one hue
+   (#1d5fbf) marks only what an answer stands on: the passing similarity and the citations. */
+:root {
+  --ground: #f2f4f7;
+  --surface: #ffffff;
+  --well: #f7f8fa;
+  --raised: #eeeeee;
+  --border: #e6e6e6;
+  --rule: #f0f0f0;
+  --control: #d4d4d4;
+  --text: #0a0a0a;
+  --text-2: #3d3d3d;
+  --muted: #6b6b6b;
+  --primary: #141414;
+  --hue: #1d5fbf;
+  --hue-soft: #e8f0fb;
+  --positive: #2e7d32;
+  --negative: #c4242a;
+  --warning: #92400e;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --gap: 12px;
+  --pad: 24px;
+  --sans: "Geist", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Gradio's own frame: keep only the page. */
+html, body, .gradio-container, .gradio-container .main, .gradio-container .wrap { background: var(--ground) !important; }
+.gradio-container, .gradio-container .main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+.block:has(.page), .html-container:has(.page) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; } /* taste-skill-ignore: removes Gradio's shadow */
+
+.page { max-width: 1160px; margin: 0 auto; padding: 32px 32px 96px; color: var(--text); font: 400 14px/20px var(--sans); }
+.page ::selection { background: #dbe7f8; color: var(--text); }
+.page :focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
+.page h1, .page h2, .page p { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--pad); }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.card-head h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+
+/* Title row: the product's mark, its name and what it promises */
+.masthead { display: flex; align-items: flex-start; gap: 14px; }
+.mark { width: 32px; height: 32px; flex: none; fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.mark-page { fill: var(--surface); stroke: var(--primary); }
+.mark-fold { stroke: var(--primary); }
+.mark-cite { stroke: var(--hue); stroke-width: 2; }
+.masthead h1 { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; }
+.lede { margin-top: 2px !important; max-width: 72ch; color: var(--muted); }
+
+/* Composer: the question, then how it is run */
+.composer { margin-top: 24px; padding: 16px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.ask input { height: 44px; padding: 0 14px; font: 400 16px var(--sans); color: var(--text); caret-color: var(--hue); background: var(--surface);
+             border: 1px solid var(--control); border-radius: var(--radius-control); transition: border-color 160ms ease; }
+.ask input::placeholder { color: var(--muted); }
+.ask input:focus { outline: none; border-color: var(--primary); }
+.ask button { height: 44px; padding: 0 22px; font: 500 15px var(--sans); color: #fff; background: var(--primary); border: 0;
+              border-radius: var(--radius-control); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.ask button:active { transform: scale(0.97); }
+.ask button:disabled { opacity: 0.55; cursor: progress; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 12px; }
+.mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.segmented { display: inline-flex; padding: 2px; gap: 2px; background: var(--raised); border-radius: var(--radius-control); }
+.mode-option { height: 28px; padding: 0 12px; font: 500 13px var(--sans); color: var(--text-2); background: transparent;
+               border: 1px solid transparent; border-radius: 4px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.mode-option[aria-checked="true"] { background: var(--surface); border-color: var(--border); color: var(--text); }
+.mode-option:disabled { cursor: not-allowed; color: var(--muted); }
+.mode-option:disabled[aria-checked="true"] { color: var(--text-2); }
+.run-note { margin-left: auto !important; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* The result: answer and similarity on the left, sources on the right */
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 34%, 380px); grid-template-areas: "answer sources";
+         align-items: start; gap: var(--gap); margin-top: var(--gap); transition: opacity 200ms ease; }
+.sheet[aria-busy="true"] { opacity: 0.55; }
+.answer-card { grid-area: answer; }
+.answer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 32px; }
+.status-row { display: flex; align-items: baseline; gap: 8px; }
+.elapsed { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.status::before { content: ""; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.status[data-kind="ok"] { color: var(--positive); }
+.status[data-kind="refused"], .status[data-kind="empty"] { color: var(--warning); }
+.status[data-kind="error"] { color: var(--negative); }
+.status[data-kind="busy"]::before { animation: pulse 900ms ease-in-out infinite alternate; }
+
+/* The gate: best dense match against the refusal threshold */
+.gate { flex: none; width: 220px; margin: 0; text-align: right; }
+.gate-label { font-size: 12px; line-height: 16px; color: var(--muted); }
+.gate-figure { font-size: 30px; line-height: 36px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.meter { position: relative; height: 6px; margin: 8px 0 6px; background: var(--raised); border-radius: 3px; }
+.meter-tau { position: absolute; left: var(--tau); top: -4px; width: 2px; height: 14px; margin-left: -1px; background: var(--primary); }
+.meter-dot { position: absolute; left: var(--score); top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+             background: var(--hue); border: 2px solid var(--surface); box-sizing: border-box; }
+.gate[data-verdict="below"] .gate-figure { color: var(--warning); }
+.gate[data-verdict="below"] .meter-dot { background: var(--warning); }
+.gate[data-verdict="pass"] .gate-figure { color: var(--hue); }
+.gate[data-verdict="off"] .meter-dot { background: #8a8a8a; }
+.gate-caption { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+/* The answer, set like a guideline page */
+.answer { margin-top: 20px; font: 400 18px/1.65 var(--serif); color: var(--text); }
+.answer p { margin: 0 0 0.8em; max-width: 64ch; }
+.answer .note { margin-top: 1.2em; font: 400 12px/16px var(--sans); color: var(--muted); }
+.cite { display: inline-block; margin: 0 2px; padding: 1px 6px; vertical-align: 0.1em; white-space: nowrap; font: 500 12px/18px var(--sans);
+        font-variant-numeric: tabular-nums; color: var(--hue); background: var(--hue-soft); border-radius: 4px; cursor: default; }
+.problem { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font: 400 14px/20px var(--sans); color: var(--text-2); }
+.retry { height: 32px; padding: 0 14px; font: 500 13px var(--sans); color: var(--text); background: var(--raised); border: 0;
+         border-radius: var(--radius-control); cursor: pointer; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+.retry:hover { background: #e3e3e3; }
+.retry:active { transform: scale(0.97); }
+.examples { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font: 400 14px/20px var(--sans); }
+.examples p { margin: 0 0 4px; color: var(--muted); }
+.example { padding: 9px 14px; font: 400 14px/20px var(--sans); color: var(--text); text-align: left; background: var(--well);
+           border: 1px solid var(--border); border-radius: var(--radius-control); cursor: pointer;
+           transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out); }
+.example:hover { background: var(--raised); border-color: var(--control); }
+.example:active { transform: scale(0.98); }
+
+/* Sources: rules and alignment; the file, its page and its score */
+.sources { grid-area: sources; align-self: stretch; }
+.sources .meta { margin-left: auto; }
+.sources table { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+.sources th { padding: 0 0 8px; font-size: 12px; font-weight: 400; color: var(--muted); text-align: left; }
+.sources th.num { text-align: right; }
+.sources th:nth-child(2) { width: 44px; }
+.sources th:nth-child(3) { width: 84px; }
+.sources th:first-child { padding-left: 4px; }
+.sources td { padding: 10px 0; vertical-align: top; transition: background-color 160ms ease; }
+.sources tbody tr + tr td { border-top: 1px solid var(--rule); }
+.sources tr.linked td { background: var(--hue-soft); }
+.sources td.doc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 4px; font-weight: 500; }
+.sources td.score { white-space: nowrap; }
+.empty { margin-top: 8px !important; font-size: 13px; color: var(--muted); }
+.empty[hidden] { display: none; }
+
+.time { margin-top: 16px !important; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.time:empty { display: none; }
+
+/* The disclaimer is always on screen */
+.disclaimer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 24px; text-align: center;
+              font: 500 13px var(--sans); color: #f2f4f7; background: var(--primary); }
+
+/* A new result fades in; nothing travels */
+.sheet.enter .answer, .sheet.enter #sources, .sheet.enter .gate { animation: fade 180ms ease-out both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pulse { to { opacity: 0.3; } }
+
+/* Below ~980px two columns would leave the answer under ~50ch (Gradio drops @container rules, so this is a media query) */
+@media (max-width: 979px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "answer" "sources"; }
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 16px 96px; }
+  .masthead h1 { font-size: 20px; line-height: 28px; }
+  .mark { width: 28px; height: 28px; }
+  .composer, .card { padding: 16px; }
+  .run-note { margin-left: 0 !important; }
+  .answer-head { flex-direction: column; }
+  .gate { width: 100%; text-align: left; }
+  .answer { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet.enter .answer, .sheet.enter #sources, .sheet.enter .gate { animation: none; }
+  .status[data-kind="busy"]::before { animation: none; }
+}
