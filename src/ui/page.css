@@ -64,8 +64,8 @@ html, body, .gradio-container, .gradio-container .main, .gradio-container .wrap 
 .ask button:disabled { opacity: 0.55; cursor: progress; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 12px; }
 .mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
-.segmented { display: inline-flex; padding: 2px; gap: 2px; background: var(--raised); border-radius: var(--radius-control); }
-.mode-option { height: 28px; padding: 0 12px; font: 500 13px var(--sans); color: var(--text-2); background: transparent;
+.segmented { display: inline-flex; flex-wrap: wrap; padding: 2px; gap: 2px; background: var(--raised); border-radius: var(--radius-control); }
+.mode-option { height: 28px; padding: 0 12px; white-space: nowrap; font: 500 13px var(--sans); color: var(--text-2); background: transparent;
                border: 1px solid transparent; border-radius: 4px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
 .mode-option[aria-checked="true"] { background: var(--surface); border-color: var(--border); color: var(--text); }
 .mode-option:disabled { cursor: not-allowed; color: var(--muted); }
