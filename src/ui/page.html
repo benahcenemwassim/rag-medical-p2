@@ -1,0 +1,72 @@
+<div class="page">
+  <header class="masthead">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="mark-page" d="M7 3h13l6 6v20H7z"/>
+      <path class="mark-fold" d="M20 3v6h6"/>
+      <path class="mark-cite" d="M13 14h-2v9h2M20 14h2v9h-2"/>
+    </svg>
+    <div>
+      <h1>Medical RAG — WHO and PubMed documents</h1>
+      <p class="lede">Answers come only from 50 WHO and PubMed documents, each with the page it came from. When the documents do not say, it refuses.</p>
+    </div>
+  </header>
+
+  <form id="ask-form" class="card composer" autocomplete="off">
+    <div class="ask">
+      <label class="visually-hidden" for="question">Question</label>
+      <input id="question" name="question" placeholder="Ask a medical question" autofocus>
+      <button id="ask" type="submit">Ask</button>
+    </div>
+    <div class="controls">
+      <div class="mode">
+        <span id="gate-label">Refusal gate</span>
+        <div id="gates" class="segmented" role="radiogroup" aria-labelledby="gate-label"></div>
+      </div>
+      <div class="mode">
+        <span id="retrieval-label">Retrieval</span>
+        <div id="retrievals" class="segmented" role="radiogroup" aria-labelledby="retrieval-label"></div>
+      </div>
+      <p id="run-note" class="run-note"></p>
+    </div>
+  </form>
+
+  <main id="sheet" class="sheet" data-state="idle">
+    <section class="card answer-card" aria-label="Answer">
+      <header class="answer-head">
+        <div class="status-row">
+          <p id="status" class="status" role="status" aria-live="polite" data-kind="idle">No question yet</p>
+          <span id="elapsed" class="elapsed" aria-hidden="true"></span>
+        </div>
+        <figure id="gate" class="gate" hidden>
+          <p class="gate-label">Best match similarity</p>
+          <p class="gate-figure"><span id="gate-score"></span></p>
+          <div class="meter" aria-hidden="true"><span class="meter-tau"></span><span class="meter-dot"></span></div>
+          <figcaption id="gate-caption" class="gate-caption"></figcaption>
+        </figure>
+      </header>
+      <div id="answer" class="answer">
+        <div class="examples">
+          <p>The answer appears here, each claim tied to a document and a page. Try a question the documents cover, or one they do not:</p>
+          <button type="button" class="example">What is the WHO PEN target fasting blood glucose level?</button>
+          <button type="button" class="example">Which vaccines should health workers receive?</button>
+          <button type="button" class="example">What is the capital of France?</button>
+        </div>
+      </div>
+      <p id="time" class="time"></p>
+    </section>
+
+    <aside class="card sources" aria-labelledby="sources-title">
+      <header class="card-head">
+        <h2 id="sources-title">Sources</h2>
+        <span id="source-count" class="meta"></span>
+      </header>
+      <table>
+        <thead><tr><th>Document</th><th class="num">Page</th><th id="score-head" class="num">Score</th></tr></thead>
+        <tbody id="sources"></tbody>
+      </table>
+      <p id="no-sources" class="empty">Each retrieved passage is listed here with its document, page and score.</p>
+    </aside>
+  </main>
+
+  <footer class="disclaimer">This is not medical advice. Consult a healthcare professional.</footer>
+</div>
