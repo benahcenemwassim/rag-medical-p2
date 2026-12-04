@@ -70,6 +70,8 @@ html, body, .gradio-container, .gradio-container .main, .gradio-container .wrap 
 .mode-option[aria-checked="true"] { background: var(--surface); border-color: var(--border); color: var(--text); }
 .mode-option:disabled { cursor: not-allowed; color: var(--muted); }
 .mode-option:disabled[aria-checked="true"] { color: var(--text-2); }
+.model-name { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; font: 500 13px var(--sans); white-space: nowrap;
+  color: var(--text-2); background: var(--raised); border-radius: var(--radius-control); }
 .run-note { margin-left: auto !important; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* The result: answer and similarity on the left, sources on the right */
