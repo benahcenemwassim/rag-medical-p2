@@ -1,24 +1,26 @@
 """Medical RAG demo: a question in, the answer and its sources out.
 
 Gradio serves the page and runs ask() on the server, which calls pipeline.answer(question, config)
-(contract C6). The page itself (HTML, CSS, JS) lives in ui/, next to src/. The pipeline module comes from the
-APP_PIPELINE environment variable (default "pipeline"), so a local stub can stand in for Ollama,
-the models and the index.
-Run from 03_CODE/:  python src/app.py
+(contract C6). This file and the page it serves (HTML, CSS, JS) live in ui/, next to src/. The pipeline
+module comes from the APP_PIPELINE environment variable (default "pipeline"), so a local stub can stand
+in for Ollama, the models and the index.
+Run from 03_CODE/:  python ui/app.py
 """
 
 import importlib
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
 import gradio as gr
 
-import config
+UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI.parent / "src"))  # config and the pipeline are in src/, not on the path from ui/
+import config  # noqa: E402
 
 pipeline = importlib.import_module(os.environ.get("APP_PIPELINE", "pipeline"))
 
-UI = Path(__file__).resolve().parent.parent / "ui"
 UNAVAILABLE = "unavailable"
 GATES = {"on": ("With refusal gate", True), "off": ("Without refusal gate", False)}
 DEFAULT_GATE = "on"
