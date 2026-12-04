@@ -1,7 +1,7 @@
 """Medical RAG demo: a question in, the answer and its sources out.
 
 Gradio serves the page and runs ask() on the server, which calls pipeline.answer(question, config)
-(contract C6). The page itself (HTML, CSS, JS) lives in src/ui/. The pipeline module comes from the
+(contract C6). The page itself (HTML, CSS, JS) lives in ui/, next to src/. The pipeline module comes from the
 APP_PIPELINE environment variable (default "pipeline"), so a local stub can stand in for Ollama,
 the models and the index.
 Run from 03_CODE/:  python src/app.py
@@ -14,17 +14,21 @@ from typing import Any
 
 import gradio as gr
 
+import config
+
 pipeline = importlib.import_module(os.environ.get("APP_PIPELINE", "pipeline"))
 
-UI = Path(__file__).parent / "ui"
+UI = Path(__file__).resolve().parent.parent / "ui"
 UNAVAILABLE = "unavailable"
 GATES = {"on": ("With refusal gate", True), "off": ("Without refusal gate", False)}
 DEFAULT_GATE = "on"
-# Retrieval mode -> (button label, score column label). Only dense scores are cosine similarities.
+# Retrieval mode -> (button label, score column label). Each source's "score" (retrieve.py, C4) means
+# something different per mode: dense = cosine similarity (1 - Chroma distance), hybrid = RRF score
+# (sum of 1 / (60 + rank) over the dense and BM25 lists), hybrid_rerank = the cross-encoder's predict() score.
 RETRIEVAL = {
-    "dense": ("Dense", "Similarity"),
-    "hybrid": ("Hybrid (BM25 + dense)", "Score"),
-    "hybrid_rerank": ("Hybrid + rerank", "Score"),
+    "dense": ("Dense", "Dense similarity"),
+    "hybrid": ("Hybrid (BM25 + dense)", "RRF score"),
+    "hybrid_rerank": ("Hybrid + rerank", "Reranker score"),
 }
 DEFAULT_RETRIEVAL = "dense"  # stays dense unless the team picks C3 as the final configuration
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700'
@@ -34,6 +38,11 @@ FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=
 def number(value: Any) -> float | None:
     """Return the value as a float, or None when it is missing or not a number."""
     return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def raw(score: float) -> str:
+    """The score as the pipeline returned it, rounded for the table but never rescaled."""
+    return f"{score:.4f}" if score == 0 or abs(score) >= 1e-3 else f"{score:.3e}"
 
 
 def status(result: dict[str, Any]) -> tuple[str, str]:
@@ -71,7 +80,8 @@ def ask(question: str, gate: str = DEFAULT_GATE, retrieval: str = DEFAULT_RETRIE
         sources.append({
             "source": str(s.get("source", UNAVAILABLE)),
             "page": str(s.get("page", UNAVAILABLE)),
-            "score": UNAVAILABLE if score is None else f"{score:.4f}" if retrieval == "hybrid" else f"{score:.2f}",
+            "score": UNAVAILABLE if score is None else raw(score),
+            "exact": None if score is None else repr(score),
         })
     run = result.get("config") or {}
     return {
@@ -83,6 +93,7 @@ def ask(question: str, gate: str = DEFAULT_GATE, retrieval: str = DEFAULT_RETRIE
         "answer": str(result.get("answer", UNAVAILABLE)),
         "sources": sources,
         "score_label": RETRIEVAL[retrieval][1],
+        "model": str(run.get("model") or config.DEFAULT_LLM),
         "seconds": number(result.get("latency_s")),
     }
 
@@ -102,6 +113,8 @@ with gr.Blocks(title="Medical RAG — WHO and PubMed documents") as demo:
         default_gate=DEFAULT_GATE,
         retrievals=[[mode, label] for mode, (label, _) in RETRIEVAL.items()],
         default_retrieval=DEFAULT_RETRIEVAL,
+        score_labels={mode: label for mode, (_, label) in RETRIEVAL.items()},
+        model=config.DEFAULT_LLM,  # one model only: there is no model choice (no GPU with the VRAM for two)
     )
 
 

@@ -26,6 +26,10 @@
         <span id="retrieval-label">Retrieval</span>
         <div id="retrievals" class="segmented" role="radiogroup" aria-labelledby="retrieval-label"></div>
       </div>
+      <div class="mode">
+        <span id="model-label">Model</span>
+        <span id="model" class="model-name"></span>
+      </div>
       <p id="run-note" class="run-note"></p>
     </div>
   </form>
@@ -38,7 +42,7 @@
           <span id="elapsed" class="elapsed" aria-hidden="true"></span>
         </div>
         <figure id="gate" class="gate" hidden>
-          <p class="gate-label">Best match similarity</p>
+          <p class="gate-label">Top dense similarity (refusal gate)</p>
           <p class="gate-figure"><span id="gate-score"></span></p>
           <div class="meter" aria-hidden="true"><span class="meter-tau"></span><span class="meter-dot"></span></div>
           <figcaption id="gate-caption" class="gate-caption"></figcaption>
@@ -49,7 +53,7 @@
           <p>The answer appears here, each claim tied to a document and a page. Try a question the documents cover, or one they do not:</p>
           <button type="button" class="example">What is the WHO PEN target fasting blood glucose level?</button>
           <button type="button" class="example">Which vaccines should health workers receive?</button>
-          <button type="button" class="example">What is the capital of France?</button>
+          <button type="button" class="example">What are the five components of the Alvarado score for appendicitis?</button>
         </div>
       </div>
       <p id="time" class="time"></p>
@@ -61,7 +65,7 @@
         <span id="source-count" class="meta"></span>
       </header>
       <table>
-        <thead><tr><th>Document</th><th class="num">Page</th><th id="score-head" class="num">Score</th></tr></thead>
+        <thead><tr><th>Document</th><th class="num">Page</th><th id="score-head" class="num">Dense similarity</th></tr></thead>
         <tbody id="sources"></tbody>
       </table>
       <p id="no-sources" class="empty">Each retrieved passage is listed here with its document, page and score.</p>
