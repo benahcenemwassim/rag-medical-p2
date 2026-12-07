@@ -7,6 +7,7 @@ const placeholder = $("#answer").innerHTML;
 const retrievalLabel = $("#retrieval-label").textContent;
 let gate = props.default_gate;
 let retrieval = props.default_retrieval;
+let shown = null; // the score label of the run on screen; null while no result is shown
 
 /** Create an element with a class and text. */
 function el(tag, className, text) {
@@ -59,6 +60,12 @@ function syncRetrieval() {
     option.tabIndex = shown && !off ? 0 : -1;
   }
   $("#retrieval-label").textContent = off ? `${retrievalLabel} (always Dense without the gate)` : retrievalLabel;
+  syncScoreHead();
+}
+
+/** The score column names the score of the run on screen, or of the selected method before any run. */
+function syncScoreHead() {
+  $("#score-head").textContent = shown ?? props.score_labels[gate === "off" ? "dense" : retrieval];
 }
 
 /** Show the answer as paragraphs, with each [DOC p.N] citation drawn as a mark. */
@@ -86,7 +93,9 @@ function renderSources(sources) {
   const rows = sources.map((s) => {
     const row = el("tr");
     row.dataset.key = `${docKey(s.source)}|${s.page}`;
-    row.append(el("td", "doc", s.source), el("td", "page num", s.page), el("td", "score num", s.score));
+    const score = el("td", "score num", s.score);
+    if (s.exact) score.title = s.exact; // the unrounded value
+    row.append(el("td", "doc", s.source), el("td", "page num", s.page), score);
     return row;
   });
   $("#sources").replaceChildren(...rows);
@@ -94,7 +103,7 @@ function renderSources(sources) {
   $("#source-count").textContent = rows.length ? `${rows.length} passages` : "";
 }
 
-/** The best match similarity (the pipeline's top_score) against the refusal threshold. */
+/** The dense top-1 similarity (the pipeline's top_score) against the refusal threshold, whatever ranked the sources. */
 function renderGate(result) {
   const box = $("#gate");
   const g = result.gate;
@@ -133,7 +142,9 @@ function render(result) {
   }
   renderSources(answered ? result.sources : []);
   renderGate(answered ? result : {});
-  $("#score-head").textContent = answered ? result.score_label : "Score";
+  shown = answered ? result.score_label : null;
+  syncScoreHead();
+  if (result.model) $("#model").textContent = result.model;
   $("#time").textContent = !answered ? "" : result.seconds === null ? "Time: unavailable" : `Time: ${result.seconds.toFixed(1)} s`;
   const sheet = $("#sheet");
   sheet.dataset.state = answered ? "done" : "idle";
@@ -185,4 +196,9 @@ renderSwitch($("#gates"), props.gates, gate, (value) => {
   gate = value;
   syncRetrieval();
 });
-renderSwitch($("#retrievals"), props.retrievals, retrieval, (value) => (retrieval = value));
+renderSwitch($("#retrievals"), props.retrievals, retrieval, (value) => {
+  retrieval = value;
+  syncScoreHead();
+});
+$("#model").textContent = props.model;
+syncScoreHead();
