@@ -15,7 +15,7 @@ from typing import Any
 
 import gradio as gr
 
-UI = Path(__file__).resolve().parent
+UI = Path(__file__).resolve().parent.parent / "ui"
 sys.path.insert(0, str(UI.parent / "src"))  # config and the pipeline are in src/, not on the path from ui/
 import config  # noqa: E402
 
