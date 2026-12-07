@@ -1,10 +1,10 @@
 """Medical RAG demo: a question in, the answer and its sources out.
 
 Gradio serves the page and runs ask() on the server, which calls pipeline.answer(question, config)
-(contract C6). This file and the page it serves (HTML, CSS, JS) live in ui/, next to src/. The pipeline
+(contract C6). This file is in src/. The page it serves (HTML, CSS, JS) is in ui/, next to src/. The pipeline
 module comes from the APP_PIPELINE environment variable (default "pipeline"), so a local stub can stand
 in for Ollama, the models and the index.
-Run from 03_CODE/:  python ui/app.py
+Run from 03_CODE/:  python src/app.py
 """
 
 import importlib
