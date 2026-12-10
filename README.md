@@ -59,6 +59,8 @@ ollama pull qwen2.5:7b
 
 4. Get the data. The download link is in 05_DATASETS/dataset_links.md. You can also download the PDFs with the script below. If some downloads fail they are listed in 07_EXTRA/results/download_failures.txt and you have to download them by hand into 05_DATASETS/pdfs/
 
+All datasets and project files are also in this Google Drive folder: https://drive.google.com/drive/folders/1uPplOudrx6-7ODrzFuRcGMDiBjbhWrXe
+
 ```powershell
 python src/download_pdfs.py
 ```
