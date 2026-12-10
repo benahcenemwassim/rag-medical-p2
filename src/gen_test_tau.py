@@ -1,5 +1,3 @@
-"""Scratch test (do NOT commit): retrieve -> gate -> generate on mixed questions."""
-
 import argparse
 import json
 import re
