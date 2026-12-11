@@ -337,6 +337,7 @@ def try_ragas(rows: list[dict[str, Any]], items_by_id: dict[str, Any], judge_mod
     table = result.to_pandas()
 
     def valid_score(value: Any) -> float | None:
+        """Return the score as a float, or None if it is missing, not a number, NaN or infinite."""
         try:
             value = float(value)
             return value if math.isfinite(value) else None
@@ -344,6 +345,7 @@ def try_ragas(rows: list[dict[str, Any]], items_by_id: dict[str, Any], judge_mod
             return None
 
     def mean_valid(column: str) -> tuple[float | None, int]:
+        """Return the mean of the valid scores in a RAGAS column and how many scores were valid."""
         values = [
             score for raw_value in table[column].tolist()
             if (score := valid_score(raw_value)) is not None
@@ -398,6 +400,7 @@ def cell(pair: tuple[int, int] | None) -> str:
 
 
 def main() -> None:
+    """Parse the command line, run one configuration on one split, then save the results and print the summary."""
     parser = argparse.ArgumentParser(description="Evaluate one config over one split.")
     parser.add_argument("--config", required=True, choices=list(CONFIGS.keys()))
     parser.add_argument("--split", required=True, choices=["dev", "test"])
